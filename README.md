@@ -1,306 +1,168 @@
-# AccessMap: Sidewalk Accessibility Modeling & Retrieval
+# AccessMap
 
-**Live demo:** https://accessmap-13a.streamlit.app
+**Know what's documented about a sidewalk before you go.**
 
-AccessMap asks a simple question — **can data predict which sidewalks are
-accessible for wheelchair users?** — and answers it honestly. We built and
-compared two models on two independent datasets (Amsterdam sidewalk
-measurements and US crowd-labeled addresses), caught and diagnosed a bias
-problem in one of them, and shipped a live app that reports only what the
-data actually supports.
+AccessMap puts curb ramps, crossings, surfaces, barriers and reported problems from open
+maps, city records and crowd audits on one map. It checks the sources against each other and
+shows where information is missing. Every value names its source and evidence type. Where no
+source has recorded anything, AccessMap says "unknown" instead of guessing.
 
----
+> AccessMap was started by **AI4ALL Ignite Group 13A** (Zheng Zhang, Zaina Nadeem,
+> Laxmi Pesara, Ashton Moraes, Amen Bush) in Summer 2026. **Version 2** is an independent
+> continuation by Amen Bush in this fork. It turns the research prototype into a multi-source
+> product. The original README, notebooks, reports, poster and Streamlit app are preserved:
+> see [`docs/v1-README.md`](docs/v1-README.md) and the [original live app](https://accessmap-13a.streamlit.app).
 
-## Team — Group 13A
+![AccessMap directions in Seattle: three paths from Capitol Hill Branch Library to Swedish First Hill, each with time, distance, climbing and how it goes against the person's settings; the destination is moved to the hospital's mapped step-free main entrance](docs/images/v3-directions.webp)
 
-Zheng Zhang, Zaina Nadeem, Laxmi Pesara, Ashton Moraes, Amen Bush  
-
----
-
-## Table of Contents
-
-- [Team — Group 13A](#team--group-13a)
-- [Project Poster](#project-poster)
-- [Part 1 — The Problem & Why It Matters](#part-1--the-problem--why-it-matters)
-  - [The Data](#the-data)
-  - [What We Built](#what-we-built)
-- [Part 2 — What We Tried, Where We Failed, How We Iterated](#part-2--what-we-tried-where-we-failed-how-we-iterated)
-  - [V1: Baseline models — two problems show up](#v1-baseline-models--two-problems-show-up)
-  - [V2: Fixing the Housing bias](#v2-fixing-the-housing-bias)
-  - [V3: Fixing the PMR precision](#v3-fixing-the-pmr-precision)
-  - [Retrieval (FAISS)](#retrieval-faiss)
-  - [V4: Deployment (Streamlit app)](#v4-deployment-streamlit-app)
-- [Part 3 — Results & What We Learned](#part-3--results--what-we-learned)
-  - [Final results](#final-results)
-  - [What we learned (including from the failures)](#what-we-learned-including-from-the-failures)
-  - [Limitations](#limitations)
-  - [If we had more time](#if-we-had-more-time)
-- [How to Run](#how-to-run)
-- [Contributing](#contributing)
-- [Acknowledgments & References](#acknowledgments--references)
-
-
-
-## Project Poster
-
-![AccessMap project poster](reports/poster.jpg)
-
-*AI4ALL Group 13A — AccessMap Poster*
+<table>
+<tr>
+<td width="50%"><img src="docs/images/v3-place.webp" alt="Place card for Capitol Hill Branch Library: 162 crossings within 300 m (108 step-free, 16 raised, 38 nobody has recorded), 5 stairways without a documented ramp, and the nearest documented problems"><br><sub>A place: what is documented around it</sub></td>
+<td width="50%"><img src="docs/images/v3-nearby.webp" alt="Food and coffee near Broadway in Seattle, each with its mapped wheelchair access, pinned on the map"><br><sub>Nearby places with their mapped wheelchair access</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/v3-city.webp" alt="City-zoom view of Capitol Hill: documented problems clustered into numbered circles over a faded pedestrian network"><br><sub>City zoom: where documented problems concentrate</sub></td>
+<td><img src="docs/images/v3-mobile.webp" alt="Phone layout: directions in Washington, DC with the route on the map above a bottom sheet of path cards"><br><sub>On a phone</sub></td>
+</tr>
+</table>
 
 ---
 
+## What it does
 
-## Part 1 — The Problem & Why It Matters
+| | |
+|---|---|
+| **The map** (`/`) | AccessMap opens straight onto a full-screen map. Search a place, address or coordinates (type-ahead over a local OpenStreetMap index; worldwide search only when you ask). A place card summarises what is documented around it: crossings with step-free, raised or unrecorded curbs, stairs, the nearest entrance, and the nearest documented problems, with the full report one tap away. Click any feature for its attributes, sources and dates. Phones get a floating search and a bottom sheet. Every view is a shareable link. |
+| **Directions for your needs** | Choose a start and destination and set "Your needs" once (stairs, raised curbs, barriers, steepest incline, climbing, unknowns, rough surfaces; presets are only starting points, saved on the device). AccessMap searches the pedestrian network for a path that keeps every setting, plus the classic shortest, gentle-slope and step-free paths and the multi-objective trade-offs between them, then shows a few distinct candidates in plain words: time, distance, climbing, steepest part, documented barriers and crossings nobody has recorded, with what lies along each path and an elevation chart. Planning runs in a Web Worker. Nothing is presented as accessible or safe. |
+| **The accessibility divide** (`/divide`) | Seattle's 13 neighbourhood districts compared on the city's own sidewalk and curb-ramp inventory (about 46,000 sidewalk segments and 47,000 ramp records). Measures include poor condition, missing ramps, narrow sidewalks and assessment coverage, each with 95% spatial block-bootstrap intervals. The comparison describes records, not residents. |
+| **Survey priorities** (`/coverage`, map detail) | About 500 sample trips per region between real places reveal which unknown crossings and streets matter most, and how much a small survey would resolve. |
+| **Survey planner** (`/survey`) | A simulation: pick a budget and a strategy, and see how many held-out sample trips would become fully documented, against random choice. Strategies include exact ranking, greedy and lazy-greedy submodular coverage. |
+| **How sure are we?** (map detail) | Each corner's ramp/kerb evidence classified by fixed rules: sources agree, one source, conflict, outdated, or nothing recorded. No invented confidence scores; disagreement rates come with 95% intervals. |
+| **Weak links** (map detail) | Where the documented step-free network hangs on a single link, and which steps or raised kerbs cut the most network off (graph bridges and components). |
+| **Live mode** | Outside the curated regions, load what OpenStreetMap documents within 600 m of any place. Normalisation runs in the browser with a parser verified against the Python pipeline. |
+| **Data coverage** (`/coverage`) | Hexagon maps of how much of each region's infrastructure carries accessibility details. |
+| **How it works** (`/methodology`) | Optional documentation: sources, evidence model, algorithms, cross-source agreement and cross-city prediction experiments, and the archive of the original research tools. |
 
-Wheelchair users can't tell if a sidewalk is passable before they get
-there. Too narrow, curb too high — they find out on the spot. A wrong
-route isn't an inconvenience, it can end a trip.
+### Curated regions
 
-There's no simple way to check ahead. Google Maps tells you the road
-exists. It doesn't tell you if a wheelchair can use it.
+Small areas where independent sources overlap, so they can be checked against each other:
 
-So the question we set out to answer: **can data predict which
-sidewalks are accessible?**
+| Region | Sources |
+|---|---|
+| Amsterdam: Nieuwmarkt-Lastage, Osdorp-Midden | OpenStreetMap · Project Sidewalk · municipal PMR survey |
+| Seattle: Capitol Hill & First Hill | OpenStreetMap · Project Sidewalk · SDOT curb-ramp and sidewalk inventory |
+| Washington, DC: Downtown & Shaw | OpenStreetMap · Project Sidewalk · DC GIS ADA curb-ramp inventory |
+| New York: Lower East Side & Chinatown | OpenStreetMap · NYC DOT pedestrian ramp survey (measured slopes, widths, curb lips) |
+| Columbus: Downtown & Scioto Mile | OpenStreetMap · Project Sidewalk · City of Columbus sidewalk inventory (CC0; sidewalks, not curb ramps) |
 
-Why it's worth doing:
-- Real users with a real pain point (wheelchair users, caregivers, seniors)
-- Cities collect sidewalk data but rarely turn it into anything usable
-- If the model works, it plugs into any routing app as a scoring layer
+Outside these areas, OpenStreetMap details load as you explore at street zoom (Overpass,
+one tile at a time, cached on the device for 7 days; can be switched off in Map details).
 
-### The Data
+Adding a region means adding an entry to `accessmap/regions.py` and running
+`python -m pipeline.build_regions`.
 
-Two datasets, two angles on the same question:
+### What v2 changed about the original findings
 
-| Dataset | What it is | Size |
-|---------|-----------|------|
-| PMR | Amsterdam sidewalk measurements (width, curb height, crossings) | 72,274 segments |
-| Housing | US addresses with crowd-sourced "sidewalk ok?" labels from Google Maps images | 10,104 rows |
+v2 first re-tested the original research (still available under `/research`):
 
-PMR measures the physical world. Housing measures what people see.
-They don't overlap geographically, so we run the same pipeline on
-each and compare results. We never merge rows.
+- The Amsterdam "100% accuracy" model reproduces its labelling rule. A two-split tree does
+  equally well, and without width and curb measurements nothing predicts the label
+  (ROC-AUC 0.50 under spatial holdouts).
+- US labels follow geography: location-only kNN AUC falls from 0.675 to 0.502 when whole
+  states are held out.
+- 1,921 Amsterdam crossings with no curb record had been counted as accessible.
 
-### What We Built
+Those results motivated the multi-source design: measure how much is documented, check the
+sources against each other, and never fill gaps with guesses. The new experiments
+(cross-source agreement and cross-city prediction of crowd-audited problems) are summarised on
+`/methodology`, with full tables in
+[`reports/metrics/SOURCE_EXPERIMENTS.md`](reports/metrics/SOURCE_EXPERIMENTS.md).
 
-Three notebooks and one app:
+New experiments, all with geographic holdouts and stated decision rules:
 
-1. **01 — PMR cleaning + EDA**
-2. **02 — Housing cleaning + EDA + bias audit**
-3. **03 — Modeling (Random Forest) + embeddings (ModernBERT) + search (FAISS)**
-4. **app.py — Streamlit app** that loads the trained models so anyone
-   can use them without touching a notebook
+- **X1:** how far independent sources agree on curb ramps.
+- **X2:** whether street features predict crowd-audited problems in an unseen city.
+  Mostly no.
+- **X3:** whether undocumented kerbs can be estimated. A pre-registered rule failed,
+  so no estimates are shown.
 
-**Built with:** Python, pandas, scikit-learn (Random Forest), ModernBERT
-(sentence-transformers), FAISS, Streamlit, GeoPandas
-
-Pipeline outputs: 2 models, 3 encoders/scalers, 1 embedding file,
-2 FAISS indexes. 8 files, all verified at export. The app loads these
-directly — no retraining.
-
----
-
-## Part 2 — What We Tried, Where We Failed, How We Iterated
-
-We didn't get it right the first time. Here's the actual path.
-
-### V1: Baseline models — two problems show up
-
-- **PMR**: 84% accuracy vs. 81% baseline. Looked fine on the surface.
-  But precision on "not accessible" was only 0.55 — the model
-  over-flagged good sidewalks as bad.
-- **Housing**: 67% accuracy vs. 85% baseline. Worse than guessing.
-  One feature (`state`) was 89% of feature importance. The model was
-  learning geography, not house condition. A bias problem.
-
-### V2: Fixing the Housing bias
-
-Three options on the table:
-1. Drop `state` and retrain
-2. Keep `state`, relabel the model as "predicts by region"
-3. Swap algorithms
-
-We picked option 1 because it's diagnostic, not just a fix. Dropping
-`state` tells us WHY the model is biased: if accuracy holds, the
-signal was there and `state` was drowning it out. If accuracy drops,
-the signal never existed.
-
-**The pit we fell into:** accuracy came back at 85.0% vs. 85.3%
-baseline — a tie. But recall on bad sidewalks fell to 0.01. The model
-just says "ok" to everything now. It looked like the fix worked
-(accuracy went "up" from 67% to 85%), but it actually revealed the
-model has nothing left to learn from.
-
-We went back to the raw CSV hunting for more features. House age,
-repair records, anything. None exist. The dataset has house type, two
-confidence columns, and location. That's it.
-
-### V3: Fixing the PMR precision
-
-**First try — move the threshold (failed).** We raised the
-"not accessible" decision cutoff from 0.5 to 0.65. Nothing changed.
-Precision stayed at 0.55, same as before.
-
-**Why it failed:** we checked the probability distribution. Only 14
-of 14,455 test predictions sat anywhere near the cutoff. The model's
-probabilities were almost all pinned at 0 or 1. It wasn't unsure — it
-was confidently wrong. A threshold can't fix confident mistakes.
-
-**Second try — fix the features (worked).** Our label rule is built
-from width + curb height. But the model only ever saw width. It was
-guessing the curb half blind. We added `curb_height_max` and a
-missing-value flag (74% of rows have no curb measurement — the
-missingness itself is information).
-
-### Retrieval (FAISS)
-
-- **Housing**: works well. Query an address, get similar addresses
-  ranked by distance.
-- **PMR**: groups segments with identical accessibility profiles, but
-  many exact ties — most segments share the same width/curb values
-  (standardized construction + 74% missing curb data, all filled with
-  the same median). It's a group finder, not a ranker. We tried adding
-  more attribute features; ties stayed. It's a data limit, not a bug.
-
-### V4: Deployment (Streamlit app)
-
-We turned the models into a user-facing app with 3 tabs:
-
-1. **Sidewalk Checker (PMR)** — enter width, curb height, crossing,
-   length. Get accessible / not accessible with a confidence score.
-2. **Address Search (Housing)** — pick an address, FAISS returns
-   similar addresses with their sidewalk labels and distances.
-3. **About & Limits** — what the app does, what it refuses to do,
-   and why.
-
-**Deployment decisions we made:**
-- The app does NOT predict sidewalk condition for US addresses. We
-  tested that model — it has no signal (see V2). It reports the crowd
-  label instead of pretending to predict. Honesty is a feature.
-- Search only covers the 6,425 embedded addresses. New-address input
-  would need a live ModernBERT download — too slow for a demo.
-- Missing curb height is a checkbox. Unchecked = the same median fill
-  + missing flag the model was trained with. App inputs match
-  training inputs exactly.
-- Models load once with `@st.cache_resource`, not on every click.
-
-**Testing with realistic inputs (all passed):**
-
-| Test | Input | Output |
-|------|-------|--------|
-| Narrow sidewalk | width 0.5, curb 0.02 | Not accessible (71%) |
-| Narrow + high curb | width 0.5, curb 0.10 | Not accessible (99%) |
-| Curb not measured | width 0.5, missing | Not accessible (98%) |
-| Address search | Beaverton, OR query | 5 Beaverton results, distance 0.154 → 0.491 |
-
-**Bug we hit:** "Failed to fetch dynamically imported module" on the
-search tab. Not a code bug — stale Streamlit files in the browser
-cache. Fix: hard refresh (Ctrl+Shift+R).
+Each result shapes the product: unknowns stay unknown, and sources are shown side by side.
 
 ---
 
-## Part 3 — Results & What We Learned
+## Repository layout
 
-### Final results
-
-| Model | Accuracy | Baseline | What it really means |
-|-------|----------|----------|----------------------|
-| PMR | 100% | 80.8% | Model reconstructs our own label rule. Proves the pipeline is consistent — nothing more. |
-| Housing | 85.0% | 85.3% | A null finding. Without `state`, no signal is left. |
-
-Neither number should be read at face value:
-- **PMR's 100% is expected, not impressive.** The model sees both
-  inputs of the rule we wrote, so it recovers the rule. We report it
-  as "the model recovers our rule-based label," never "we achieved 100%."
-- **Housing's 85% is the majority-class rate.** The honest conclusion:
-  this dataset can't predict sidewalk condition from house-level
-  features alone. `state` wasn't just bias — it was the only real
-  signal, even if that signal was geography.
-
-### What we learned (including from the failures)
-
-1. **Check the probability distribution before tuning a threshold.**
-   If the model isn't unsure, a threshold has nothing to fix. We
-   wasted a step by not checking first.
-2. **A dominant feature isn't always removable.** Dropping `state`
-   confirmed the bias diagnosis AND removed the only signal. Both
-   facts go in the report.
-3. **A null result is a result.** "This dataset can't do it, and
-   here's why" is a legitimate finding for a bias-focused project.
-   We'd rather report that than hide it behind a prettier number.
-4. **Perfect accuracy should make you suspicious.** Ours came from
-   the model seeing its own label rule. Always ask where the label
-   came from before celebrating.
-
-### Limitations
-
-- PMR's label is our own rule (width ≥ 0.9m, curb ≤ 0.06m), not
-  verified ground truth. Only 50 real labels exist — too few to train on.
-- Housing's labels are crowd judgments from photos, not measurements.
-- Neither model transfers to the other dataset or region.
-- PMR retrieval can't rank within tied groups without location data.
-
-### If we had more time
-
-- Train PMR on only the features OUTSIDE the label rule (crossing,
-  length, width_fill). That answers a real question: can you guess
-  accessibility without measuring width or curb? The one experiment
-  where the model could show actual skill.
-- Get real accessibility labels for a sample of PMR segments and
-  validate our rule against them.
-- Add coordinates to PMR retrieval for location-aware search.
-
----
-
-## How to Run
-
-> Don't want to run locally? Use the live app: https://accessmap-13a.streamlit.app
-
-**Pipeline (run once):**
 ```
-1. Run notebooks in order: 01 → 02 → 03
-2. Notebook 03 Step 6 downloads ModernBERT from Hugging Face (needs internet)
-3. Outputs land in data/processed/ and data/models/
+accessmap/             Python package
+  schema.py            common vocabularies, tag parsers, evidence types
+  regions.py           curated study regions
+  sources/             OSM (Overpass), Project Sidewalk, SDOT + DC inventories, cached HTTP
+  layers.py            compact columnar layer format (shared with the web app)
+  coverage.py          H3 documentation-coverage grid
+  agreement.py         cross-source matching and agreement statistics
+  criteria.py, pmr.py, housing.py, retrieval/, forest.py   v2.0 re-evaluation of v1
+pipeline/              build_regions · run_source_experiments · build_web_data · run_experiments
+tests/                 pytest (offline: synthetic data; real-data tests skip without raw data)
+web/                   Next.js 16 + TypeScript + Tailwind 4 + MapLibre (static)
+reports/metrics/       generated experiment results (JSON + Markdown)
+notebooks/, app.py     original v1 research notebooks and Streamlit app (unchanged)
+docs/v1-README.md      original team README
 ```
 
-**App (after the pipeline):**
+## Quick start
+
+```bash
+# Python 3.11+ (pipeline, experiments, tests)
+python -m venv .venv && . .venv/Scripts/activate      # Windows; use bin/activate elsewhere
+pip install -e ".[geo,dev]"
+python -m pipeline.build_regions                      # fetch all sources for all regions (cached)
+python -m pipeline.run_source_experiments             # cross-source agreement + cross-city prediction
+pytest -q --doctest-modules accessmap tests
+
+# Web app (Node 20+)
+cd web
+npm ci
+npm run dev                                           # http://localhost:3000
+npm test && npm run lint && npm run typecheck && npm run build
 ```
-pip install streamlit
-streamlit run app.py
-```
-Opens at http://localhost:8501. If a tab shows a
-"Failed to fetch module" error, hard refresh (Ctrl+Shift+R).
 
-Requirements: pandas, geopandas, scikit-learn, sentence-transformers, faiss, streamlit
+The committed artifacts in `web/public/data/` mean the web app runs without the Python
+steps. See [DEVELOPMENT.md](DEVELOPMENT.md) for details, [docs/TOOLING.md](docs/TOOLING.md) for optional services (none set up), [ARCHITECTURE.md](ARCHITECTURE.md)
+for design decisions and deployment, and [PROGRESS.md](PROGRESS.md) / [ROADMAP.md](ROADMAP.md)
+for status.
 
----
+The original Streamlit app still runs: `pip install -r requirements.txt && streamlit run app.py`.
 
-## Contributing
+## Data and licences
 
-This was built as a fixed-scope student project for AI4ALL Ignite, so we
-aren't actively accepting feature contributions — but feedback is welcome:
+| Data | Source | Licence |
+|---|---|---|
+| OpenStreetMap (regions, live mode, gazetteer) | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors via Overpass | ODbL 1.0; derived region files are released under ODbL |
+| Project Sidewalk | University of Washington Makeability Lab ([projectsidewalk.org](https://projectsidewalk.org)) | CC0 1.0 |
+| Seattle sidewalks and curb ramps | City of Seattle, SDOT | Public domain (Seattle Open Data policy) |
+| Washington, DC ADA curb ramps | DC GIS / Open Data DC | CC BY 4.0 |
+| Amsterdam PMR network | Amsterdam Intelligence / City of Amsterdam, [Kaggle](https://www.kaggle.com/datasets/amsintelligence/network-for-persons-with-reduced-mobility) | **CC BY-NC-SA 4.0**. Derived files carry the same licence; non-commercial use only. |
+| US housing & accessibility (archive) | CrowdFlower "Data for Everyone", [Kaggle re-upload](https://www.kaggle.com/datasets/peacehegemony/housing-and-accessibility) | CC0 (as listed) |
+| Basemap | [OpenFreeMap](https://openfreemap.org), © OpenStreetMap contributors | ODbL (data) |
 
-- **Found a bug or an issue?** Open a GitHub Issue describing what happened,
-  what you expected, and how to reproduce it.
-- **Have a suggestion?** Open an Issue tagged `enhancement` — we're
-  especially interested in ideas around the "If we had more time" list above.
-- **Want to fork and extend it?** Go for it — see [Acknowledgments &
-  References](#acknowledgments--references) below for data licensing/citation
-  requirements if you reuse the underlying datasets.
+Each region keeps one file per source, so licences stay separable. See
+[`web/public/data/LICENSE.md`](web/public/data/LICENSE.md). **The repository's own source
+code has no licence file yet.** Choosing one is a decision for the original team and the fork
+owner, so none has been added.
 
----
+## Limitations
 
-## Acknowledgments & References
+AccessMap describes documentation. It is not a navigation aid, does not recommend routes,
+and does not certify that any place is accessible. All sources are snapshots: OSM is
+volunteer-mapped and unverified, crowd labels reflect the date of the imagery, and city
+records carry assessment dates (DC's inventory is from 2016). Curated regions are small and
+not representative of their cities. See `/methodology` for details.
 
-**Data sources**
-- City of Amsterdam Open Data — PMR sidewalk accessibility dataset (72,274 segments)
-- CrowdFlower / Figure Eight, "Data for Everyone" — Housing: Wheelchairs dataset (10,104 crowd-labeled US addresses)
+## Acknowledgments
 
-**Methods & tools**
-- Breiman, L. (2001). *Random Forests.* Machine Learning, 45(1).
-- Johnson, J., Douze, M., & Jégou, H. (2019). *Billion-scale similarity search with GPUs.* IEEE Transactions on Big Data. (FAISS)
-- Warner, B., et al. (2024). *Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder.* (ModernBERT)
-- Mehrabi, N., et al. (2021). *A Survey on Bias and Fairness in Machine Learning.* ACM Computing Surveys.
-- Saha, M., et al. (2019). *Project Sidewalk: A Web-based Crowdsourcing Tool for Collecting Sidewalk Accessibility Data at Scale.* ACM CHI.
-
-**Program**
-Built as part of [AI4ALL Ignite](https://ai-4-all.org/), Summer 2026, Group 13A.
+Built on the work of AI4ALL Ignite Group 13A and the AI4ALL program. Data from OpenStreetMap
+contributors, Project Sidewalk (Saha et al., CHI 2019), the City of Seattle, the Government of
+the District of Columbia, the City of Amsterdam (Amsterdam Intelligence) and
+CrowdFlower/Figure Eight. Methods: Breiman (2001), Robertson & Zaragoza (2009, BM25),
+Cormack et al. (2009, RRF), Uber H3, Warner et al. (2024, ModernBERT). Typeface: Atkinson
+Hyperlegible (Braille Institute).

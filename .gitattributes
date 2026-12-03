@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.pkl binary
+*.npy binary
+*.index binary
+*.ipynb text eol=lf

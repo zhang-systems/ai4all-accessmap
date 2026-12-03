@@ -8,3 +8,12 @@ data/processed/*.npy
 data/processed/*.index
 data/processed/*.csv
 data/processed/*.gpkg
+# AccessMap 2.0
+.claude/settings.local.json
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Local dev server logs
+web/*.log

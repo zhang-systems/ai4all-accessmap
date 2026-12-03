@@ -1,0 +1,41 @@
+{
+  "method": "Mean per-fold ROC-AUC with a 95% percentile bootstrap (2000 replicates) that resamples test rows within each fold, or whole groups (states / 250 m blocks) for grouped evaluations. Pooled out-of-fold AUC is included as a diagnostic only.",
+  "housing": {
+    "location_knn": {
+      "random_5fold": {
+        "auc": 0.6746,
+        "ci_low": 0.6559,
+        "ci_high": 0.6932,
+        "pooled_auc_diagnostic": 0.6743
+      },
+      "grouped_by_state_5fold": {
+        "auc": 0.5023,
+        "ci_low": 0.4722,
+        "ci_high": 0.535,
+        "pooled_auc_diagnostic": 0.5312
+      }
+    },
+    "modernbert_knn": {
+      "random_5fold": {
+        "auc": 0.6265,
+        "ci_low": 0.6075,
+        "ci_high": 0.6447,
+        "pooled_auc_diagnostic": 0.6266
+      },
+      "grouped_by_state_5fold": {
+        "auc": 0.5183,
+        "ci_low": 0.4983,
+        "ci_high": 0.5404,
+        "pooled_auc_diagnostic": 0.5163
+      }
+    }
+  },
+  "pmr": {
+    "measured_sidewalks_spatial_blocks": {
+      "auc": 0.5018,
+      "ci_low": 0.4935,
+      "ci_high": 0.5116,
+      "pooled_auc_diagnostic": 0.4367
+    }
+  }
+}

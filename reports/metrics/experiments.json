@@ -1,0 +1,1977 @@
+{
+  "pmr": {
+    "P1": {
+      "description": "Notebook 03 setup: 80/20 stratified split, RF(200 trees, depth 10) on 6 features including both inputs of the label rule.",
+      "test_rows": 14455,
+      "rf_accuracy": 0.9997,
+      "majority_baseline": 0.808,
+      "depth2_tree_accuracy": 0.9997,
+      "depth2_tree_rules": "|--- curb_m <= 0.07\n|   |--- width_m <= 0.85\n|   |   |--- class: 0\n|   |--- width_m >  0.85\n|   |   |--- class: 1\n|--- curb_m >  0.07\n|   |--- class: 0",
+      "importances": {
+        "length": 0.0272,
+        "obstacle_free_width_float": 0.424,
+        "crossing": 0.0338,
+        "width_fill": 0.0513,
+        "curb_height_max": 0.3768,
+        "curb_height_missing": 0.0868
+      },
+      "interpretation": "A two-split decision tree on width and curb height alone matches the forest. The 100% figure measures rule reconstruction, not predictive skill."
+    },
+    "P2": {
+      "description": "Predict 'not accessible' (v1 rule) WITHOUT width or curb height. context_only = length, crossing, crossing type, path type, connection flags. context_plus_width_fill adds the width-imputation code, which partly encodes width (code 3 = smallest category) and is therefore a leakage check.",
+      "positive_class": "not accessible",
+      "prevalence": 0.1919,
+      "n": 72224,
+      "n_spatial_blocks": 55,
+      "results": {
+        "context_only/random_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8081,
+              "std": 0.0
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4469,
+              "std": 0.0
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1919,
+              "std": 0.0
+            },
+            "brier": {
+              "mean": 0.1551,
+              "std": 0.0
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          },
+          "logistic": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7827,
+              "std": 0.0027
+            },
+            "balanced_accuracy": {
+              "mean": 0.716,
+              "std": 0.0047
+            },
+            "f1_macro": {
+              "mean": 0.6888,
+              "std": 0.0039
+            },
+            "recall_pos": {
+              "mean": 0.6078,
+              "std": 0.0092
+            },
+            "precision_pos": {
+              "mean": 0.451,
+              "std": 0.0053
+            },
+            "roc_auc": {
+              "mean": 0.7469,
+              "std": 0.0038
+            },
+            "pr_auc": {
+              "mean": 0.3775,
+              "std": 0.0083
+            },
+            "brier": {
+              "mean": 0.1951,
+              "std": 0.0012
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7721,
+              "std": 0.0035
+            },
+            "balanced_accuracy": {
+              "mean": 0.7175,
+              "std": 0.0035
+            },
+            "f1_macro": {
+              "mean": 0.6827,
+              "std": 0.0035
+            },
+            "recall_pos": {
+              "mean": 0.6288,
+              "std": 0.0069
+            },
+            "precision_pos": {
+              "mean": 0.4352,
+              "std": 0.0056
+            },
+            "roc_auc": {
+              "mean": 0.7503,
+              "std": 0.0038
+            },
+            "pr_auc": {
+              "mean": 0.3904,
+              "std": 0.0039
+            },
+            "brier": {
+              "mean": 0.1938,
+              "std": 0.0011
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          }
+        },
+        "context_only/spatial_blocks_250m_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8081,
+              "std": 0.0136
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4469,
+              "std": 0.0041
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1919,
+              "std": 0.0136
+            },
+            "brier": {
+              "mean": 0.1552,
+              "std": 0.0082
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          },
+          "logistic": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7827,
+              "std": 0.0111
+            },
+            "balanced_accuracy": {
+              "mean": 0.7137,
+              "std": 0.0299
+            },
+            "f1_macro": {
+              "mean": 0.6865,
+              "std": 0.0205
+            },
+            "recall_pos": {
+              "mean": 0.6036,
+              "std": 0.0753
+            },
+            "precision_pos": {
+              "mean": 0.4479,
+              "std": 0.0265
+            },
+            "roc_auc": {
+              "mean": 0.7444,
+              "std": 0.0271
+            },
+            "pr_auc": {
+              "mean": 0.3741,
+              "std": 0.0365
+            },
+            "brier": {
+              "mean": 0.1951,
+              "std": 0.0073
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7717,
+              "std": 0.0113
+            },
+            "balanced_accuracy": {
+              "mean": 0.7152,
+              "std": 0.0261
+            },
+            "f1_macro": {
+              "mean": 0.6806,
+              "std": 0.0181
+            },
+            "recall_pos": {
+              "mean": 0.6251,
+              "std": 0.0651
+            },
+            "precision_pos": {
+              "mean": 0.432,
+              "std": 0.0253
+            },
+            "roc_auc": {
+              "mean": 0.7475,
+              "std": 0.0282
+            },
+            "pr_auc": {
+              "mean": 0.3834,
+              "std": 0.0388
+            },
+            "brier": {
+              "mean": 0.1939,
+              "std": 0.0072
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          }
+        },
+        "context_only/cross_district": {
+          "majority": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8018,
+              "std": 0.0267
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4449,
+              "std": 0.0082
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1982,
+              "std": 0.0267
+            },
+            "brier": {
+              "mean": 0.161,
+              "std": 0.0161
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          },
+          "logistic": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7745,
+              "std": 0.0351
+            },
+            "balanced_accuracy": {
+              "mean": 0.71,
+              "std": 0.0422
+            },
+            "f1_macro": {
+              "mean": 0.6829,
+              "std": 0.0293
+            },
+            "recall_pos": {
+              "mean": 0.6013,
+              "std": 0.0636
+            },
+            "precision_pos": {
+              "mean": 0.4486,
+              "std": 0.013
+            },
+            "roc_auc": {
+              "mean": 0.7243,
+              "std": 0.0342
+            },
+            "pr_auc": {
+              "mean": 0.3652,
+              "std": 0.0133
+            },
+            "brier": {
+              "mean": 0.2012,
+              "std": 0.0092
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          },
+          "gradient_boosting": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7615,
+              "std": 0.0395
+            },
+            "balanced_accuracy": {
+              "mean": 0.7103,
+              "std": 0.0432
+            },
+            "f1_macro": {
+              "mean": 0.6755,
+              "std": 0.031
+            },
+            "recall_pos": {
+              "mean": 0.6244,
+              "std": 0.0571
+            },
+            "precision_pos": {
+              "mean": 0.4306,
+              "std": 0.0167
+            },
+            "roc_auc": {
+              "mean": 0.736,
+              "std": 0.0441
+            },
+            "pr_auc": {
+              "mean": 0.3779,
+              "std": 0.0119
+            },
+            "brier": {
+              "mean": 0.2004,
+              "std": 0.0099
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          }
+        },
+        "context_plus_width_fill/random_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8081,
+              "std": 0.0
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4469,
+              "std": 0.0
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1919,
+              "std": 0.0
+            },
+            "brier": {
+              "mean": 0.1551,
+              "std": 0.0
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          },
+          "logistic": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7654,
+              "std": 0.002
+            },
+            "balanced_accuracy": {
+              "mean": 0.7777,
+              "std": 0.0034
+            },
+            "f1_macro": {
+              "mean": 0.7027,
+              "std": 0.0026
+            },
+            "recall_pos": {
+              "mean": 0.7976,
+              "std": 0.0057
+            },
+            "precision_pos": {
+              "mean": 0.4389,
+              "std": 0.0029
+            },
+            "roc_auc": {
+              "mean": 0.8063,
+              "std": 0.0022
+            },
+            "pr_auc": {
+              "mean": 0.4818,
+              "std": 0.0022
+            },
+            "brier": {
+              "mean": 0.1708,
+              "std": 0.0006
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7661,
+              "std": 0.0021
+            },
+            "balanced_accuracy": {
+              "mean": 0.7769,
+              "std": 0.0037
+            },
+            "f1_macro": {
+              "mean": 0.7029,
+              "std": 0.0027
+            },
+            "recall_pos": {
+              "mean": 0.7946,
+              "std": 0.007
+            },
+            "precision_pos": {
+              "mean": 0.4395,
+              "std": 0.003
+            },
+            "roc_auc": {
+              "mean": 0.808,
+              "std": 0.0025
+            },
+            "pr_auc": {
+              "mean": 0.4881,
+              "std": 0.0047
+            },
+            "brier": {
+              "mean": 0.169,
+              "std": 0.0006
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0
+            }
+          }
+        },
+        "context_plus_width_fill/spatial_blocks_250m_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8081,
+              "std": 0.0136
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4469,
+              "std": 0.0041
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1919,
+              "std": 0.0136
+            },
+            "brier": {
+              "mean": 0.1552,
+              "std": 0.0082
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          },
+          "logistic": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7654,
+              "std": 0.0087
+            },
+            "balanced_accuracy": {
+              "mean": 0.7761,
+              "std": 0.0212
+            },
+            "f1_macro": {
+              "mean": 0.7016,
+              "std": 0.0164
+            },
+            "recall_pos": {
+              "mean": 0.7947,
+              "std": 0.0491
+            },
+            "precision_pos": {
+              "mean": 0.4372,
+              "std": 0.0261
+            },
+            "roc_auc": {
+              "mean": 0.8042,
+              "std": 0.022
+            },
+            "pr_auc": {
+              "mean": 0.4798,
+              "std": 0.0344
+            },
+            "brier": {
+              "mean": 0.1709,
+              "std": 0.0062
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.767,
+              "std": 0.0096
+            },
+            "balanced_accuracy": {
+              "mean": 0.7732,
+              "std": 0.026
+            },
+            "f1_macro": {
+              "mean": 0.7015,
+              "std": 0.0168
+            },
+            "recall_pos": {
+              "mean": 0.7849,
+              "std": 0.0666
+            },
+            "precision_pos": {
+              "mean": 0.4382,
+              "std": 0.0247
+            },
+            "roc_auc": {
+              "mean": 0.8045,
+              "std": 0.0236
+            },
+            "pr_auc": {
+              "mean": 0.4792,
+              "std": 0.0379
+            },
+            "brier": {
+              "mean": 0.1692,
+              "std": 0.0057
+            },
+            "prevalence": {
+              "mean": 0.1919,
+              "std": 0.0136
+            }
+          }
+        },
+        "context_plus_width_fill/cross_district": {
+          "majority": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.8018,
+              "std": 0.0267
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4449,
+              "std": 0.0082
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1982,
+              "std": 0.0267
+            },
+            "brier": {
+              "mean": 0.161,
+              "std": 0.0161
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          },
+          "logistic": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.7584,
+              "std": 0.0294
+            },
+            "balanced_accuracy": {
+              "mean": 0.7722,
+              "std": 0.027
+            },
+            "f1_macro": {
+              "mean": 0.6986,
+              "std": 0.0155
+            },
+            "recall_pos": {
+              "mean": 0.7956,
+              "std": 0.021
+            },
+            "precision_pos": {
+              "mean": 0.4391,
+              "std": 0.0024
+            },
+            "roc_auc": {
+              "mean": 0.7989,
+              "std": 0.0255
+            },
+            "pr_auc": {
+              "mean": 0.4794,
+              "std": 0.0022
+            },
+            "brier": {
+              "mean": 0.1752,
+              "std": 0.0162
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          },
+          "gradient_boosting": {
+            "folds": 2,
+            "n_test": 72224,
+            "accuracy": {
+              "mean": 0.757,
+              "std": 0.0279
+            },
+            "balanced_accuracy": {
+              "mean": 0.771,
+              "std": 0.0262
+            },
+            "f1_macro": {
+              "mean": 0.6971,
+              "std": 0.0141
+            },
+            "recall_pos": {
+              "mean": 0.7947,
+              "std": 0.0214
+            },
+            "precision_pos": {
+              "mean": 0.4371,
+              "std": 0.0045
+            },
+            "roc_auc": {
+              "mean": 0.7949,
+              "std": 0.0255
+            },
+            "pr_auc": {
+              "mean": 0.4625,
+              "std": 0.0108
+            },
+            "brier": {
+              "mean": 0.1738,
+              "std": 0.015
+            },
+            "prevalence": {
+              "mean": 0.1982,
+              "std": 0.0267
+            }
+          }
+        }
+      },
+      "fail_rate_by_kind": {
+        "bike": {
+          "count": 2649,
+          "fail_rate": 0.0
+        },
+        "crossing: created_bike": {
+          "count": 34,
+          "fail_rate": 0.0
+        },
+        "crossing: curb_height": {
+          "count": 18636,
+          "fail_rate": 0.4512
+        },
+        "crossing: osm": {
+          "count": 891,
+          "fail_rate": 0.0
+        },
+        "crossing: osm_bike": {
+          "count": 437,
+          "fail_rate": 0.0
+        },
+        "crossing: project_sidewalk": {
+          "count": 361,
+          "fail_rate": 0.0
+        },
+        "crossing: traffic_sign": {
+          "count": 198,
+          "fail_rate": 0.0
+        },
+        "walk": {
+          "count": 47355,
+          "fail_rate": 0.1152
+        },
+        "walk_bike_connection": {
+          "count": 1663,
+          "fail_rate": 0.0
+        }
+      },
+      "interpretation": "Context features beat the baseline under every split, but the signal is structural: only crossings whose curb was derived from curb-height data and ordinary sidewalks can fail the rule at all; bike paths, connections and other crossings received standard widths and no curb value, so they never fail. The model learns how the dataset was assembled."
+    },
+    "P3": {
+      "description": "Measured sidewalk segments only (walk, not a crossing, width_fill 0/1): can segment length, connection flags or having a sidewalk_id predict a too-narrow sidewalk?",
+      "n": 40273,
+      "prevalence": 0.0735,
+      "results": {
+        "random_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.9265,
+              "std": 0.0
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4809,
+              "std": 0.0
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.0735,
+              "std": 0.0
+            },
+            "brier": {
+              "mean": 0.0681,
+              "std": 0.0
+            },
+            "prevalence": {
+              "mean": 0.0735,
+              "std": 0.0
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.131,
+              "std": 0.0181
+            },
+            "balanced_accuracy": {
+              "mean": 0.5046,
+              "std": 0.0059
+            },
+            "f1_macro": {
+              "mean": 0.1306,
+              "std": 0.0186
+            },
+            "recall_pos": {
+              "mean": 0.9426,
+              "std": 0.019
+            },
+            "precision_pos": {
+              "mean": 0.0742,
+              "std": 0.0009
+            },
+            "roc_auc": {
+              "mean": 0.5035,
+              "std": 0.005
+            },
+            "pr_auc": {
+              "mean": 0.0746,
+              "std": 0.001
+            },
+            "brier": {
+              "mean": 0.2492,
+              "std": 0.0006
+            },
+            "prevalence": {
+              "mean": 0.0735,
+              "std": 0.0
+            }
+          }
+        },
+        "spatial_blocks_250m_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.9265,
+              "std": 0.0206
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4809,
+              "std": 0.0056
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.0735,
+              "std": 0.0206
+            },
+            "brier": {
+              "mean": 0.0683,
+              "std": 0.0177
+            },
+            "prevalence": {
+              "mean": 0.0735,
+              "std": 0.0206
+            }
+          },
+          "gradient_boosting": {
+            "folds": 5,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.1384,
+              "std": 0.0209
+            },
+            "balanced_accuracy": {
+              "mean": 0.5036,
+              "std": 0.0016
+            },
+            "f1_macro": {
+              "mean": 0.1375,
+              "std": 0.0206
+            },
+            "recall_pos": {
+              "mean": 0.9321,
+              "std": 0.0187
+            },
+            "precision_pos": {
+              "mean": 0.0741,
+              "std": 0.0208
+            },
+            "roc_auc": {
+              "mean": 0.5018,
+              "std": 0.003
+            },
+            "pr_auc": {
+              "mean": 0.0741,
+              "std": 0.0207
+            },
+            "brier": {
+              "mean": 0.2489,
+              "std": 0.0007
+            },
+            "prevalence": {
+              "mean": 0.0735,
+              "std": 0.0206
+            }
+          }
+        },
+        "cross_district": {
+          "majority": {
+            "folds": 2,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.9208,
+              "std": 0.0206
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4793,
+              "std": 0.0056
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.0792,
+              "std": 0.0206
+            },
+            "brier": {
+              "mean": 0.0742,
+              "std": 0.0173
+            },
+            "prevalence": {
+              "mean": 0.0792,
+              "std": 0.0206
+            }
+          },
+          "gradient_boosting": {
+            "folds": 2,
+            "n_test": 40273,
+            "accuracy": {
+              "mean": 0.4869,
+              "std": 0.339
+            },
+            "balanced_accuracy": {
+              "mean": 0.4934,
+              "std": 0.0046
+            },
+            "f1_macro": {
+              "mean": 0.3171,
+              "std": 0.1708
+            },
+            "recall_pos": {
+              "mean": 0.4811,
+              "std": 0.4136
+            },
+            "precision_pos": {
+              "mean": 0.0677,
+              "std": 0.0093
+            },
+            "roc_auc": {
+              "mean": 0.4965,
+              "std": 0.0015
+            },
+            "pr_auc": {
+              "mean": 0.079,
+              "std": 0.0204
+            },
+            "brier": {
+              "mean": 0.2492,
+              "std": 0.0006
+            },
+            "prevalence": {
+              "mean": 0.0792,
+              "std": 0.0206
+            }
+          }
+        }
+      }
+    }
+  },
+  "housing": {
+    "H1": {
+      "with_state": {
+        "accuracy": 0.6685,
+        "majority_baseline": 0.8529,
+        "recall_not_ok": 0.4286,
+        "importances": {
+          "house_types": 0.0356,
+          "house_types:confidence": 0.0296,
+          "residential_yes:confidence": 0.0354,
+          "state": 0.8995
+        }
+      },
+      "without_state": {
+        "accuracy": 0.8498,
+        "majority_baseline": 0.8529,
+        "recall_not_ok": 0.0106,
+        "importances": {
+          "house_types": 0.1345,
+          "house_types:confidence": 0.4127,
+          "residential_yes:confidence": 0.4528
+        }
+      }
+    },
+    "H2": {
+      "description": "Positive class = sidewalk judged NOT ok. Random folds let a test address share a state (and often a street) with training addresses; grouped folds hold out whole states, which is what predicting for an unseen region requires.",
+      "positive_class": "sidewalk not ok",
+      "prevalence": 0.1471,
+      "n": 6425,
+      "n_groups": 51,
+      "results": {
+        "random_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8529,
+              "std": 0.0
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4603,
+              "std": 0.0
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1471,
+              "std": 0.0
+            },
+            "brier": {
+              "mean": 0.1254,
+              "std": 0.0
+            },
+            "prevalence": {
+              "mean": 0.1471,
+              "std": 0.0
+            }
+          },
+          "house_features_rf": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.7111,
+              "std": 0.2758
+            },
+            "balanced_accuracy": {
+              "mean": 0.4992,
+              "std": 0.0019
+            },
+            "f1_macro": {
+              "mean": 0.4003,
+              "std": 0.1273
+            },
+            "recall_pos": {
+              "mean": 0.1989,
+              "std": 0.3873
+            },
+            "precision_pos": {
+              "mean": 0.1542,
+              "std": 0.1833
+            },
+            "roc_auc": {
+              "mean": 0.4995,
+              "std": 0.0017
+            },
+            "pr_auc": {
+              "mean": 0.1494,
+              "std": 0.0026
+            },
+            "brier": {
+              "mean": 0.2488,
+              "std": 0.0007
+            },
+            "prevalence": {
+              "mean": 0.1471,
+              "std": 0.0
+            }
+          },
+          "state_base_rate": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8517,
+              "std": 0.0021
+            },
+            "balanced_accuracy": {
+              "mean": 0.5032,
+              "std": 0.0034
+            },
+            "f1_macro": {
+              "mean": 0.469,
+              "std": 0.0078
+            },
+            "recall_pos": {
+              "mean": 0.0095,
+              "std": 0.0085
+            },
+            "precision_pos": {
+              "mean": 0.3571,
+              "std": 0.3725
+            },
+            "roc_auc": {
+              "mean": 0.6102,
+              "std": 0.0266
+            },
+            "pr_auc": {
+              "mean": 0.216,
+              "std": 0.0185
+            },
+            "brier": {
+              "mean": 0.1236,
+              "std": 0.0014
+            },
+            "prevalence": {
+              "mean": 0.1471,
+              "std": 0.0
+            }
+          },
+          "location_knn": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8512,
+              "std": 0.0014
+            },
+            "balanced_accuracy": {
+              "mean": 0.5143,
+              "std": 0.0067
+            },
+            "f1_macro": {
+              "mean": 0.4934,
+              "std": 0.0133
+            },
+            "recall_pos": {
+              "mean": 0.037,
+              "std": 0.0146
+            },
+            "precision_pos": {
+              "mean": 0.4105,
+              "std": 0.0916
+            },
+            "roc_auc": {
+              "mean": 0.6746,
+              "std": 0.0214
+            },
+            "pr_auc": {
+              "mean": 0.2604,
+              "std": 0.0157
+            },
+            "brier": {
+              "mean": 0.1204,
+              "std": 0.0023
+            },
+            "prevalence": {
+              "mean": 0.1471,
+              "std": 0.0
+            }
+          },
+          "modernbert_knn": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8521,
+              "std": 0.0005
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0009
+            },
+            "f1_macro": {
+              "mean": 0.4611,
+              "std": 0.0021
+            },
+            "recall_pos": {
+              "mean": 0.0011,
+              "std": 0.0021
+            },
+            "precision_pos": {
+              "mean": 0.0667,
+              "std": 0.1333
+            },
+            "roc_auc": {
+              "mean": 0.6265,
+              "std": 0.019
+            },
+            "pr_auc": {
+              "mean": 0.2062,
+              "std": 0.0124
+            },
+            "brier": {
+              "mean": 0.1248,
+              "std": 0.002
+            },
+            "prevalence": {
+              "mean": 0.1471,
+              "std": 0.0
+            }
+          }
+        },
+        "grouped_by_state_5fold": {
+          "majority": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8518,
+              "std": 0.0189
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4599,
+              "std": 0.0055
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1482,
+              "std": 0.0189
+            },
+            "brier": {
+              "mean": 0.1264,
+              "std": 0.0134
+            },
+            "prevalence": {
+              "mean": 0.1482,
+              "std": 0.0189
+            }
+          },
+          "house_features_rf": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.7105,
+              "std": 0.2647
+            },
+            "balanced_accuracy": {
+              "mean": 0.4958,
+              "std": 0.0047
+            },
+            "f1_macro": {
+              "mean": 0.4104,
+              "std": 0.1248
+            },
+            "recall_pos": {
+              "mean": 0.2061,
+              "std": 0.376
+            },
+            "precision_pos": {
+              "mean": 0.1286,
+              "std": 0.0252
+            },
+            "roc_auc": {
+              "mean": 0.4958,
+              "std": 0.0037
+            },
+            "pr_auc": {
+              "mean": 0.1505,
+              "std": 0.0173
+            },
+            "brier": {
+              "mean": 0.2491,
+              "std": 0.0008
+            },
+            "prevalence": {
+              "mean": 0.1482,
+              "std": 0.0189
+            }
+          },
+          "state_base_rate": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8518,
+              "std": 0.0189
+            },
+            "balanced_accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "f1_macro": {
+              "mean": 0.4599,
+              "std": 0.0055
+            },
+            "recall_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision_pos": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "roc_auc": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "pr_auc": {
+              "mean": 0.1482,
+              "std": 0.0189
+            },
+            "brier": {
+              "mean": 0.1264,
+              "std": 0.0134
+            },
+            "prevalence": {
+              "mean": 0.1482,
+              "std": 0.0189
+            }
+          },
+          "location_knn": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.8509,
+              "std": 0.021
+            },
+            "balanced_accuracy": {
+              "mean": 0.5037,
+              "std": 0.0031
+            },
+            "f1_macro": {
+              "mean": 0.4697,
+              "std": 0.0076
+            },
+            "recall_pos": {
+              "mean": 0.0106,
+              "std": 0.0089
+            },
+            "precision_pos": {
+              "mean": 0.4722,
+              "std": 0.3566
+            },
+            "roc_auc": {
+              "mean": 0.5023,
+              "std": 0.0639
+            },
+            "pr_auc": {
+              "mean": 0.1581,
+              "std": 0.0211
+            },
+            "brier": {
+              "mean": 0.1393,
+              "std": 0.0289
+            },
+            "prevalence": {
+              "mean": 0.1482,
+              "std": 0.0189
+            }
+          },
+          "modernbert_knn": {
+            "folds": 5,
+            "n_test": 6425,
+            "accuracy": {
+              "mean": 0.851,
+              "std": 0.0194
+            },
+            "balanced_accuracy": {
+              "mean": 0.4999,
+              "std": 0.0004
+            },
+            "f1_macro": {
+              "mean": 0.4606,
+              "std": 0.0044
+            },
+            "recall_pos": {
+              "mean": 0.0009,
+              "std": 0.0019
+            },
+            "precision_pos": {
+              "mean": 0.04,
+              "std": 0.08
+            },
+            "roc_auc": {
+              "mean": 0.5183,
+              "std": 0.0166
+            },
+            "pr_auc": {
+              "mean": 0.1586,
+              "std": 0.0192
+            },
+            "brier": {
+              "mean": 0.1342,
+              "std": 0.014
+            },
+            "prevalence": {
+              "mean": 0.1482,
+              "std": 0.0189
+            }
+          }
+        }
+      },
+      "nearest_neighbour_km": {
+        "median": 0.7427,
+        "p90": 1.9227,
+        "share_within_1km": 0.6647
+      }
+    }
+  },
+  "retrieval": {
+    "R1": {
+      "description": "Known-item search: for 600 random dataset addresses, 9 query variants each (5,400 queries). A hit is any record whose normalised address equals the target's; for 'no_house_number' any record on the same street in the same city counts. Queries are synthetic perturbations; 'abbreviated' uses abbreviations the normaliser also knows, so it favours normalised lexical methods.",
+      "n_targets": 600,
+      "n_queries": 5400,
+      "query_kinds": [
+        "verbatim",
+        "lower_nopunct",
+        "abbreviated",
+        "typo",
+        "typo_heavy",
+        "reordered",
+        "street_city",
+        "street_only",
+        "no_house_number"
+      ],
+      "examples": {
+        "verbatim": "8454 Maurer Road, Lenexa, KS 66219, USA",
+        "lower_nopunct": "8454 maurer road lenexa ks 66219 usa",
+        "abbreviated": "8454 Maurer Rd, Lenexa, KS 66219, USA",
+        "typo": "8454 Maurer Road, eLnxea, KS 66219, USA",
+        "typo_heavy": "8454 Maure rRoad, eLnxex, KS 66219, USA",
+        "reordered": "KS 66219 Lenexa 8454 Maurer Road",
+        "street_city": "8454 Maurer Road, Lenexa",
+        "street_only": "8454 Maurer Road",
+        "no_house_number": "Maurer Road, Lenexa"
+      },
+      "index_build_ms": 1030.2744,
+      "query_encoding_ms_cpu": 55.8246,
+      "methods": {
+        "exact_normalized": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 0.01,
+              "recall_at_5": 0.01,
+              "mrr_at_10": 0.01
+            },
+            "typo_heavy": {
+              "recall_at_1": 0.0,
+              "recall_at_5": 0.0,
+              "mrr_at_10": 0.0
+            },
+            "reordered": {
+              "recall_at_1": 0.0,
+              "recall_at_5": 0.0,
+              "mrr_at_10": 0.0
+            },
+            "street_city": {
+              "recall_at_1": 0.0,
+              "recall_at_5": 0.0,
+              "mrr_at_10": 0.0
+            },
+            "street_only": {
+              "recall_at_1": 0.0,
+              "recall_at_5": 0.0,
+              "mrr_at_10": 0.0
+            },
+            "no_house_number": {
+              "recall_at_1": 0.0,
+              "recall_at_5": 0.0,
+              "mrr_at_10": 0.0
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.3344,
+            "recall_at_5": 0.3344,
+            "mrr_at_10": 0.3344
+          },
+          "ms_per_query": 0.0412
+        },
+        "fuzzy_wratio": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 0.9967,
+              "recall_at_5": 0.9967,
+              "mrr_at_10": 0.9969
+            },
+            "typo_heavy": {
+              "recall_at_1": 0.925,
+              "recall_at_5": 0.9583,
+              "mrr_at_10": 0.9412
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "no_house_number": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.9911,
+            "recall_at_5": 0.995,
+            "mrr_at_10": 0.993
+          },
+          "ms_per_query": 69.3097
+        },
+        "trigram_tfidf": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo_heavy": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            },
+            "no_house_number": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.9996,
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.9998
+          },
+          "ms_per_query": 3.2428
+        },
+        "bm25": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo_heavy": {
+              "recall_at_1": 0.9967,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9981
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "no_house_number": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.9996,
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.9998
+          },
+          "ms_per_query": 1.7779
+        },
+        "hybrid_trigram_bm25": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo_heavy": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            },
+            "no_house_number": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.9996,
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.9998
+          },
+          "ms_per_query": 5.1321
+        },
+        "modernbert": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            },
+            "typo": {
+              "recall_at_1": 0.9967,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9978
+            },
+            "typo_heavy": {
+              "recall_at_1": 0.9767,
+              "recall_at_5": 0.9967,
+              "mrr_at_10": 0.9856
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 0.995,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9972
+            },
+            "no_house_number": {
+              "recall_at_1": 0.9983,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 0.9992
+            }
+          },
+          "overall": {
+            "recall_at_1": 0.9959,
+            "recall_at_5": 0.9996,
+            "mrr_at_10": 0.9976
+          },
+          "ms_per_query": 58.2169
+        },
+        "hybrid_trigram_bm25_modernbert": {
+          "by_kind": {
+            "verbatim": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "lower_nopunct": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "abbreviated": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "typo_heavy": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "reordered": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_city": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "street_only": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            },
+            "no_house_number": {
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0,
+              "mrr_at_10": 1.0
+            }
+          },
+          "overall": {
+            "recall_at_1": 1.0,
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ms_per_query": 65.9783
+        }
+      },
+      "out_of_corpus": {
+        "description": "Can the top score tell an address that IS in the dataset from one that is not? 1,800 in-corpus queries (verbatim/typo/abbreviated) vs 1,186 out-of-corpus queries (non-existent house number on a real street, or invented street in a real city). Threshold chosen to keep 95% of in-corpus queries.",
+        "n_positive": 1800,
+        "n_negative": 1186,
+        "methods": {
+          "trigram_top_score": {
+            "roc_auc": 0.8492,
+            "threshold_at_95_recall": 0.6923,
+            "false_accept_rate": 0.4941
+          },
+          "bm25_top_score": {
+            "roc_auc": 0.889,
+            "threshold_at_95_recall": 24.1034,
+            "false_accept_rate": 0.4941
+          },
+          "trigram_top_score_and_house_number": {
+            "roc_auc": 0.9994,
+            "threshold_at_95_recall": 0.6911,
+            "false_accept_rate": 0.0
+          },
+          "modernbert_top_cosine": {
+            "roc_auc": 0.6932,
+            "threshold_at_95_recall": 0.6845,
+            "false_accept_rate": 0.5447
+          }
+        }
+      }
+    },
+    "R2": {
+      "description": "Top-5 neighbours of every labelled address under three notions of similarity.",
+      "k": 5,
+      "chance_same_label": 0.7491,
+      "modernbert": {
+        "same_state": 0.9507,
+        "same_city": 0.8215,
+        "same_zip": 0.3626,
+        "median_km": 4.3421,
+        "share_within_5km": 0.5464,
+        "same_sidewalk_label": 0.7797
+      },
+      "trigram_tfidf": {
+        "same_state": 0.9282,
+        "same_city": 0.8552,
+        "same_zip": 0.5884,
+        "median_km": 2.8824,
+        "share_within_5km": 0.6944,
+        "same_sidewalk_label": 0.7869
+      },
+      "geographic": {
+        "same_state": 0.9904,
+        "same_city": 0.7307,
+        "same_zip": 0.5349,
+        "median_km": 1.518,
+        "share_within_5km": 0.9334,
+        "same_sidewalk_label": 0.7942
+      }
+    }
+  },
+  "meta": {
+    "seed": 42,
+    "runtime_s": 1015.5,
+    "semantic_queries": true,
+    "generated_by": "python -m pipeline.run_experiments"
+  }
+}

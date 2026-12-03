@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/*
+ * AccessMap design tokens.
+ *
+ * Status colours are a colour-blind-safe blue / orange / grey scale and are
+ * never used as the only signal: every status also carries an icon + label
+ * (UI) or a dash pattern / line weight (map).
+ * Contrast (WCAG 2.2) against --color-paper and white is >= 4.5:1 for all
+ * text tokens; see docs in DEVELOPMENT.md.
+ */
+@theme {
+  --color-paper: #f6f4ee;
+  --color-surface: #ffffff;
+  --color-sunken: #eeebe3;
+  --color-ink: #14201c;
+  --color-ink-2: #3a4742;
+  --color-ink-3: #56625d;
+  --color-rule: #d9d4c7;
+  --color-rule-strong: #b9b2a2;
+
+  --color-brand: #0b4f57;
+  --color-brand-strong: #083a40;
+  --color-brand-soft: #e1ecea;
+
+  --color-meets: #1f5fad;
+  --color-meets-soft: #e3ebf6;
+  --color-fails: #b93d0b;
+  --color-fails-soft: #fae8dc;
+  --color-unknown: #5d636b;
+  --color-unknown-soft: #ebecee;
+  --color-unknown-map: #8f949b;
+
+  --color-focus: #ffc83d;
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
+
+  /* One unmistakable focus style everywhere: dark outline with a yellow halo
+     that stays visible on paper, white surfaces and the map. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-focus);
+    border-radius: 2px;
+  }
+
+  /* Headings focused programmatically (tour steps, dialogs) announce themselves to screen
+     readers without drawing a focus ring: they are not interactive. */
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .prose-am {
+    max-width: 68ch;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+  }
+  .prose-am p + p {
+    margin-top: 0.9em;
+  }
+  .prose-am strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .prose-am a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-sunken) 0%,
+      color-mix(in srgb, var(--color-sunken) 55%, white) 50%,
+      var(--color-sunken) 100%
+    );
+    background-size: 200% 100%;
+    animation: am-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes am-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* MapLibre controls inherit the design system. */
+.maplibregl-ctrl-group {
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 0 0 1px var(--color-rule) !important;
+}
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+.maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+  box-shadow: none;
+}

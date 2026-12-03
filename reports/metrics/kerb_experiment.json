@@ -1,0 +1,708 @@
+{
+  "generated_at": "2026-12-01T05:46:55Z",
+  "question": "Can kerb status (raised vs step-free) at OSM crossings without kerb tags be estimated from documented context, and does it transfer across cities?",
+  "unit": "OSM crossing unit (accessmap.sources.osm.crossing_units)",
+  "label": "raised = 1, step_free = 0; undocumented and kerb_type_unknown unlabelled",
+  "features": [
+    "island",
+    "has_way",
+    "road_rank",
+    "road_missing",
+    "maxspeed_kmh",
+    "speed_missing",
+    "lanes",
+    "lanes_missing",
+    "n_150",
+    "doc_share_150",
+    "control=traffic_signals",
+    "control=marked",
+    "control=unmarked",
+    "control=none",
+    "tactile=yes",
+    "tactile=no",
+    "tactile=incorrect",
+    "tactile=none",
+    "lag_dist",
+    "lag_raised_share",
+    "lag_mean_dist"
+  ],
+  "block_m": 400.0,
+  "k_neighbours": 5,
+  "data": {
+    "areas": [
+      {
+        "area": "seattle-capitol-hill",
+        "city": "Seattle",
+        "crossings": 2449,
+        "labelled": 1795,
+        "raised": 278
+      },
+      {
+        "area": "seattle-udistrict",
+        "city": "Seattle",
+        "crossings": 851,
+        "labelled": 745,
+        "raised": 168
+      },
+      {
+        "area": "bellevue-downtown",
+        "city": "Bellevue",
+        "crossings": 794,
+        "labelled": 743,
+        "raised": 18
+      },
+      {
+        "area": "pittsburgh-oakland",
+        "city": "Pittsburgh",
+        "crossings": 685,
+        "labelled": 167,
+        "raised": 35
+      },
+      {
+        "area": "sf-mission",
+        "city": "San Francisco",
+        "crossings": 1040,
+        "labelled": 472,
+        "raised": 26
+      },
+      {
+        "area": "washington-dc-downtown",
+        "city": "Washington, DC",
+        "crossings": 2394,
+        "labelled": 1787,
+        "raised": 9
+      },
+      {
+        "area": "amsterdam-centrum",
+        "city": "Amsterdam",
+        "crossings": 311,
+        "labelled": 104,
+        "raised": 12
+      }
+    ],
+    "cities": [
+      "Amsterdam",
+      "Bellevue",
+      "Pittsburgh",
+      "San Francisco",
+      "Seattle",
+      "Washington, DC"
+    ],
+    "labelled": 5813,
+    "raised": 546
+  },
+  "splits": {
+    "random_5fold": {
+      "majority": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.4992,
+        "pr_auc": 0.0938,
+        "brier": 0.0851,
+        "ece": 0.0,
+        "confident_step_free_n": 5813,
+        "confident_step_free_error": 0.0939
+      },
+      "control_rule": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.759,
+        "pr_auc": 0.1907,
+        "brier": 0.0776,
+        "ece": 0.001,
+        "confident_step_free_n": 3764,
+        "confident_step_free_error": 0.0327
+      },
+      "knn": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.8636,
+        "pr_auc": 0.5439,
+        "brier": 0.0555,
+        "ece": 0.0307,
+        "confident_step_free_n": 4484,
+        "confident_step_free_error": 0.0219
+      },
+      "logistic": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.9195,
+        "pr_auc": 0.6448,
+        "brier": 0.0505,
+        "ece": 0.0084,
+        "confident_step_free_n": 4739,
+        "confident_step_free_error": 0.0228
+      },
+      "hgb": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.9186,
+        "pr_auc": 0.6469,
+        "brier": 0.0513,
+        "ece": 0.0149,
+        "confident_step_free_n": 4732,
+        "confident_step_free_error": 0.0243
+      }
+    },
+    "spatial_blocks": {
+      "majority": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.4285,
+        "pr_auc": 0.0818,
+        "brier": 0.0854,
+        "ece": 0.0134,
+        "confident_step_free_n": 4650,
+        "confident_step_free_error": 0.1006
+      },
+      "control_rule": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.7396,
+        "pr_auc": 0.1748,
+        "brier": 0.0787,
+        "ece": 0.0244,
+        "confident_step_free_n": 3779,
+        "confident_step_free_error": 0.0325
+      },
+      "knn": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.7545,
+        "pr_auc": 0.3204,
+        "brier": 0.0789,
+        "ece": 0.0649,
+        "confident_step_free_n": 4347,
+        "confident_step_free_error": 0.0421
+      },
+      "logistic": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.8651,
+        "pr_auc": 0.4154,
+        "brier": 0.0679,
+        "ece": 0.0151,
+        "confident_step_free_n": 4413,
+        "confident_step_free_error": 0.0283
+      },
+      "hgb": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.8367,
+        "pr_auc": 0.3535,
+        "brier": 0.0726,
+        "ece": 0.03,
+        "confident_step_free_n": 4517,
+        "confident_step_free_error": 0.0365
+      }
+    },
+    "leave_one_city_out": {
+      "majority": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.2544,
+        "pr_auc": 0.0804,
+        "brier": 0.0943,
+        "ece": 0.1134,
+        "confident_step_free_n": 3283,
+        "confident_step_free_error": 0.1581
+      },
+      "control_rule": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.6436,
+        "pr_auc": 0.1472,
+        "brier": 0.0868,
+        "ece": 0.0759,
+        "confident_step_free_n": 4664,
+        "confident_step_free_error": 0.1066
+      },
+      "knn": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.7524,
+        "pr_auc": 0.334,
+        "brier": 0.0794,
+        "ece": 0.0698,
+        "confident_step_free_n": 4289,
+        "confident_step_free_error": 0.0429
+      },
+      "logistic": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.7949,
+        "pr_auc": 0.3935,
+        "brier": 0.075,
+        "ece": 0.0416,
+        "confident_step_free_n": 4277,
+        "confident_step_free_error": 0.0456
+      },
+      "hgb": {
+        "n": 5813,
+        "positives": 546,
+        "prevalence": 0.0939,
+        "auc": 0.7111,
+        "pr_auc": 0.2606,
+        "brier": 0.0816,
+        "ece": 0.0591,
+        "confident_step_free_n": 4789,
+        "confident_step_free_error": 0.071
+      }
+    }
+  },
+  "loco_by_city": {
+    "Seattle": {
+      "majority": {
+        "n": 2540,
+        "positives": 446,
+        "prevalence": 0.1756,
+        "auc": 0.5,
+        "pr_auc": 0.1756,
+        "brier": 0.1658,
+        "ece": 0.145,
+        "confident_step_free_n": 2540,
+        "confident_step_free_error": 0.1756
+      },
+      "control_rule": {
+        "n": 2540,
+        "positives": 446,
+        "prevalence": 0.1756,
+        "auc": 0.6767,
+        "pr_auc": 0.2516,
+        "brier": 0.1535,
+        "ece": 0.1191,
+        "confident_step_free_n": 2540,
+        "confident_step_free_error": 0.1756
+      },
+      "knn": {
+        "n": 2540,
+        "positives": 446,
+        "prevalence": 0.1756,
+        "auc": 0.6912,
+        "pr_auc": 0.3685,
+        "brier": 0.1488,
+        "ece": 0.1247,
+        "confident_step_free_n": 1270,
+        "confident_step_free_error": 0.1
+      },
+      "logistic": {
+        "n": 2540,
+        "positives": 446,
+        "prevalence": 0.1756,
+        "auc": 0.7783,
+        "pr_auc": 0.4776,
+        "brier": 0.13,
+        "ece": 0.0863,
+        "confident_step_free_n": 1613,
+        "confident_step_free_error": 0.0825
+      },
+      "hgb": {
+        "n": 2540,
+        "positives": 446,
+        "prevalence": 0.1756,
+        "auc": 0.7454,
+        "pr_auc": 0.3857,
+        "brier": 0.1432,
+        "ece": 0.1145,
+        "confident_step_free_n": 2065,
+        "confident_step_free_error": 0.1322
+      }
+    },
+    "Bellevue": {
+      "majority": {
+        "n": 743,
+        "positives": 18,
+        "prevalence": 0.0242,
+        "auc": 0.5,
+        "pr_auc": 0.0242,
+        "brier": 0.03,
+        "ece": 0.0799,
+        "confident_step_free_n": 0,
+        "confident_step_free_error": null
+      },
+      "control_rule": {
+        "n": 743,
+        "positives": 18,
+        "prevalence": 0.0242,
+        "auc": 0.6116,
+        "pr_auc": 0.0312,
+        "brier": 0.0479,
+        "ece": 0.1189,
+        "confident_step_free_n": 371,
+        "confident_step_free_error": 0.0189
+      },
+      "knn": {
+        "n": 743,
+        "positives": 18,
+        "prevalence": 0.0242,
+        "auc": 0.5577,
+        "pr_auc": 0.0822,
+        "brier": 0.0261,
+        "ece": 0.0382,
+        "confident_step_free_n": 657,
+        "confident_step_free_error": 0.0213
+      },
+      "logistic": {
+        "n": 743,
+        "positives": 18,
+        "prevalence": 0.0242,
+        "auc": 0.6536,
+        "pr_auc": 0.1047,
+        "brier": 0.0418,
+        "ece": 0.1008,
+        "confident_step_free_n": 360,
+        "confident_step_free_error": 0.0083
+      },
+      "hgb": {
+        "n": 743,
+        "positives": 18,
+        "prevalence": 0.0242,
+        "auc": 0.6264,
+        "pr_auc": 0.0382,
+        "brier": 0.042,
+        "ece": 0.0821,
+        "confident_step_free_n": 425,
+        "confident_step_free_error": 0.0188
+      }
+    },
+    "Pittsburgh": {
+      "majority": {
+        "n": 167,
+        "positives": 35,
+        "prevalence": 0.2096,
+        "auc": 0.5,
+        "pr_auc": 0.2096,
+        "brier": 0.1798,
+        "ece": 0.1191,
+        "confident_step_free_n": 167,
+        "confident_step_free_error": 0.2096
+      },
+      "control_rule": {
+        "n": 167,
+        "positives": 35,
+        "prevalence": 0.2096,
+        "auc": 0.6494,
+        "pr_auc": 0.2794,
+        "brier": 0.1783,
+        "ece": 0.1229,
+        "confident_step_free_n": 112,
+        "confident_step_free_error": 0.1875
+      },
+      "knn": {
+        "n": 167,
+        "positives": 35,
+        "prevalence": 0.2096,
+        "auc": 0.8685,
+        "pr_auc": 0.6843,
+        "brier": 0.0893,
+        "ece": 0.109,
+        "confident_step_free_n": 111,
+        "confident_step_free_error": 0.0541
+      },
+      "logistic": {
+        "n": 167,
+        "positives": 35,
+        "prevalence": 0.2096,
+        "auc": 0.782,
+        "pr_auc": 0.4817,
+        "brier": 0.172,
+        "ece": 0.158,
+        "confident_step_free_n": 140,
+        "confident_step_free_error": 0.1786
+      },
+      "hgb": {
+        "n": 167,
+        "positives": 35,
+        "prevalence": 0.2096,
+        "auc": 0.7452,
+        "pr_auc": 0.4187,
+        "brier": 0.1795,
+        "ece": 0.1616,
+        "confident_step_free_n": 137,
+        "confident_step_free_error": 0.1679
+      }
+    },
+    "San Francisco": {
+      "majority": {
+        "n": 472,
+        "positives": 26,
+        "prevalence": 0.0551,
+        "auc": 0.5,
+        "pr_auc": 0.0551,
+        "brier": 0.0538,
+        "ece": 0.0423,
+        "confident_step_free_n": 472,
+        "confident_step_free_error": 0.0551
+      },
+      "control_rule": {
+        "n": 472,
+        "positives": 26,
+        "prevalence": 0.0551,
+        "auc": 0.6328,
+        "pr_auc": 0.0804,
+        "brier": 0.0529,
+        "ece": 0.0221,
+        "confident_step_free_n": 409,
+        "confident_step_free_error": 0.0465
+      },
+      "knn": {
+        "n": 472,
+        "positives": 26,
+        "prevalence": 0.0551,
+        "auc": 0.4718,
+        "pr_auc": 0.0559,
+        "brier": 0.0621,
+        "ece": 0.0792,
+        "confident_step_free_n": 409,
+        "confident_step_free_error": 0.0587
+      },
+      "logistic": {
+        "n": 472,
+        "positives": 26,
+        "prevalence": 0.0551,
+        "auc": 0.6739,
+        "pr_auc": 0.1001,
+        "brier": 0.053,
+        "ece": 0.0425,
+        "confident_step_free_n": 463,
+        "confident_step_free_error": 0.0562
+      },
+      "hgb": {
+        "n": 472,
+        "positives": 26,
+        "prevalence": 0.0551,
+        "auc": 0.6772,
+        "pr_auc": 0.0939,
+        "brier": 0.0535,
+        "ece": 0.0413,
+        "confident_step_free_n": 444,
+        "confident_step_free_error": 0.0541
+      }
+    },
+    "Washington, DC": {
+      "majority": {
+        "n": 1787,
+        "positives": 9,
+        "prevalence": 0.005,
+        "auc": 0.5,
+        "pr_auc": 0.005,
+        "brier": 0.0215,
+        "ece": 0.1283,
+        "confident_step_free_n": 0,
+        "confident_step_free_error": null
+      },
+      "control_rule": {
+        "n": 1787,
+        "positives": 9,
+        "prevalence": 0.005,
+        "auc": 0.7303,
+        "pr_auc": 0.0519,
+        "brier": 0.0085,
+        "ece": 0.046,
+        "confident_step_free_n": 1168,
+        "confident_step_free_error": 0.0026
+      },
+      "knn": {
+        "n": 1787,
+        "positives": 9,
+        "prevalence": 0.005,
+        "auc": 0.4969,
+        "pr_auc": 0.005,
+        "brier": 0.0054,
+        "ece": 0.0065,
+        "confident_step_free_n": 1776,
+        "confident_step_free_error": 0.0051
+      },
+      "logistic": {
+        "n": 1787,
+        "positives": 9,
+        "prevalence": 0.005,
+        "auc": 0.7703,
+        "pr_auc": 0.0195,
+        "brier": 0.0067,
+        "ece": 0.026,
+        "confident_step_free_n": 1648,
+        "confident_step_free_error": 0.0049
+      },
+      "hgb": {
+        "n": 1787,
+        "positives": 9,
+        "prevalence": 0.005,
+        "auc": 0.6155,
+        "pr_auc": 0.0094,
+        "brier": 0.0081,
+        "ece": 0.0259,
+        "confident_step_free_n": 1647,
+        "confident_step_free_error": 0.0049
+      }
+    },
+    "Amsterdam": {
+      "majority": {
+        "n": 104,
+        "positives": 12,
+        "prevalence": 0.1154,
+        "auc": 0.5,
+        "pr_auc": 0.1154,
+        "brier": 0.1025,
+        "ece": 0.0218,
+        "confident_step_free_n": 104,
+        "confident_step_free_error": 0.1154
+      },
+      "control_rule": {
+        "n": 104,
+        "positives": 12,
+        "prevalence": 0.1154,
+        "auc": 0.8107,
+        "pr_auc": 0.2651,
+        "brier": 0.0885,
+        "ece": 0.0432,
+        "confident_step_free_n": 64,
+        "confident_step_free_error": 0.0156
+      },
+      "knn": {
+        "n": 104,
+        "positives": 12,
+        "prevalence": 0.1154,
+        "auc": 0.673,
+        "pr_auc": 0.1821,
+        "brier": 0.1,
+        "ece": 0.0462,
+        "confident_step_free_n": 66,
+        "confident_step_free_error": 0.0606
+      },
+      "logistic": {
+        "n": 104,
+        "positives": 12,
+        "prevalence": 0.1154,
+        "auc": 0.8433,
+        "pr_auc": 0.3504,
+        "brier": 0.0862,
+        "ece": 0.0808,
+        "confident_step_free_n": 53,
+        "confident_step_free_error": 0.0
+      },
+      "hgb": {
+        "n": 104,
+        "positives": 12,
+        "prevalence": 0.1154,
+        "auc": 0.7794,
+        "pr_auc": 0.3927,
+        "brier": 0.0915,
+        "ece": 0.0593,
+        "confident_step_free_n": 71,
+        "confident_step_free_error": 0.0563
+      }
+    }
+  },
+  "inventory_check": {
+    "match_radius_m": 15.0,
+    "label_agreement_on_documented": {
+      "n": 3867,
+      "agreement": 0.8852,
+      "city_missing_rate": 0.0719,
+      "osm_raised_rate": 0.0626
+    },
+    "undocumented_crossings": 135,
+    "city_missing_rate": 0.0815,
+    "models": {
+      "majority": {
+        "n": 135,
+        "positives": 11,
+        "prevalence": 0.0815,
+        "auc": 0.4663,
+        "pr_auc": 0.0769,
+        "brier": 0.0785,
+        "ece": 0.0616,
+        "confident_step_free_n": 53,
+        "confident_step_free_error": 0.0943
+      },
+      "control_rule": {
+        "n": 135,
+        "positives": 11,
+        "prevalence": 0.0815,
+        "auc": 0.544,
+        "pr_auc": 0.0954,
+        "brier": 0.077,
+        "ece": 0.0338,
+        "confident_step_free_n": 79,
+        "confident_step_free_error": 0.0633
+      },
+      "knn": {
+        "n": 135,
+        "positives": 11,
+        "prevalence": 0.0815,
+        "auc": 0.5583,
+        "pr_auc": 0.1076,
+        "brier": 0.0877,
+        "ece": 0.0889,
+        "confident_step_free_n": 125,
+        "confident_step_free_error": 0.072
+      },
+      "logistic": {
+        "n": 135,
+        "positives": 11,
+        "prevalence": 0.0815,
+        "auc": 0.6598,
+        "pr_auc": 0.1533,
+        "brier": 0.077,
+        "ece": 0.0477,
+        "confident_step_free_n": 127,
+        "confident_step_free_error": 0.0787
+      },
+      "hgb": {
+        "n": 135,
+        "positives": 11,
+        "prevalence": 0.0815,
+        "auc": 0.607,
+        "pr_auc": 0.1333,
+        "brier": 0.0782,
+        "ece": 0.0607,
+        "confident_step_free_n": 129,
+        "confident_step_free_error": 0.0775
+      }
+    }
+  },
+  "decision": {
+    "rule": {
+      "min_auc_gain_vs_knn": 0.05,
+      "max_confident_step_free_error": 0.05,
+      "confident_p_step_free": 0.9
+    },
+    "best_model": "logistic",
+    "loco_auc_best": 0.7949,
+    "loco_auc_knn": 0.7524,
+    "auc_gain_vs_knn": 0.0425,
+    "confident_step_free_error_city_check": 0.0787,
+    "city_check_base_rate": 0.0815,
+    "passes_auc": false,
+    "passes_error": false,
+    "publish_estimates": false,
+    "mean_per_city_auc": {
+      "knn": 0.6265,
+      "logistic": 0.7502,
+      "hgb": 0.6982
+    }
+  },
+  "notes": [
+    "Spatial lag (nearest documented crossings) is computed only from training labels: leave-one-out inside random-CV training folds, other spatial-block folds for spatial and leave-one-city-out evaluation.",
+    "Probabilities from class-balanced models are shifted by one intercept to the training prevalence; under leave-one-city-out the held-out city's prevalence can differ strongly.",
+    "Pooled leave-one-city-out AUC mixes cities with very different raised prevalence (a constant predictor scores 0.25); per-city AUCs and their mean are reported alongside.",
+    "The city-inventory label marks a crossing as 'no ramp' if any city record within 15 m says so; city records and OSM kerbs describe slightly different things (corner ramps vs kerbs at the crossing).",
+    "Confident step-free error is meaningful only against its base rate: always predicting step-free has an error equal to the 'no ramp' rate.",
+    "Runtime 438 s."
+  ]
+}
